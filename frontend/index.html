@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioCare Nigeria – CVD Risk Assessment</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">❤</span>
+        <div>
+          <div class="logo-title">CardioCare Nigeria</div>
+          <div class="logo-sub">AI-Driven Cardiovascular Risk Assessment</div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <select id="languageSelect" class="lang-select" title="Choose language">
+          <option value="auto">🌐 Auto-detect</option>
+          <option value="en">🇳🇬 English</option>
+          <option value="pidgin">🗣️ Pidgin</option>
+          <option value="ha">Hausa</option>
+          <option value="yo">Yoruba</option>
+          <option value="ig">Igbo</option>
+        </select>
+        <button id="resetBtn" class="btn-reset" title="Start new session">↺ New Session</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <main class="main">
+    <!-- Chat panel -->
+    <section class="chat-panel">
+      <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+        <!-- Messages injected here -->
+      </div>
+
+      <!-- Typing indicator -->
+      <div id="typingIndicator" class="typing-indicator hidden">
+        <span></span><span></span><span></span>
+      </div>
+
+      <!-- Input -->
+      <form id="chatForm" class="chat-input-row">
+        <textarea
+          id="userInput"
+          class="chat-textarea"
+          placeholder="Type your message here… (or speak in Hausa, Yoruba, Igbo, Pidgin)"
+          rows="2"
+          autocomplete="off"
+        ></textarea>
+        <button type="submit" id="sendBtn" class="btn-send" aria-label="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Results panel -->
+    <aside class="results-panel" id="resultsPanel">
+      <div class="results-placeholder" id="resultsPlaceholder">
+        <div class="placeholder-icon">📊</div>
+        <p>Your cardiovascular risk assessment results will appear here once the conversation is complete.</p>
+      </div>
+
+      <div class="results-content hidden" id="resultsContent">
+        <h2 class="results-title">Risk Assessment Results</h2>
+
+        <!-- Overall risk gauge -->
+        <div class="risk-gauge" id="riskGauge">
+          <div class="gauge-label">Overall Risk Level</div>
+          <div class="gauge-value" id="gaugeValue">—</div>
+          <div class="gauge-bar">
+            <div class="gauge-fill" id="gaugeFill"></div>
+          </div>
+          <div class="gauge-prob" id="gaugeProb"></div>
+        </div>
+
+        <!-- Model breakdown -->
+        <div class="model-cards" id="modelCards"></div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+          <strong>⚠ Disclaimer:</strong> This is a screening aid only, not a clinical diagnosis.
+          Please consult a qualified healthcare professional for medical advice.
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

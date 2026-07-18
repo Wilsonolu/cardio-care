@@ -1,0 +1,25 @@
+# Environment variables — never commit API keys
+backend/.env
+
+# Python virtual environment
+backend/venv/
+
+# Trained model files (large binaries)
+backend/models/*.joblib
+
+# Downloaded dataset
+backend/data/
+
+# React build output
+backend/static/
+frontend-react/node_modules/
+frontend-react/dist/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS files
+.DS_Store
+Thumbs.db
